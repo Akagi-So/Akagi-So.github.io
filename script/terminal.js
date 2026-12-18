@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             usage: 'version',
             description: 'ターミナルのバージョンを表示',
             run(term) {
-                print(term, 'AKAGI STUDIO TERMINAL 1.0.0');
+                print(term, 'AKAGI WORKS TERMINAL 1.0.0');
                 print(term, 'jQuery Terminal 2.48.2');
             }
         },
@@ -417,9 +417,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             term.error('コマンドの実行中にエラーが発生しました。');
         }
     }, {
-        greetings: 'AKAGI STUDIO SYSTEM\nType "help" to see available commands.',
+        greetings: 'AKAGI WORKS SYSTEM\nType "help" to see available commands.',
         prompt: '/upload $ ',
-        name: 'akagi-studio-terminal',
+        name: 'akagi-works-terminal',
         height: '100%',
         width: '100%',
         checkArity: false,
