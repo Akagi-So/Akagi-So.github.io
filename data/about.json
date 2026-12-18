@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "title": "組織概要",
+    "file": "./upload/about/overview.html"
+  },
+  {
+    "title": "メンバー",
+    "file": "./upload/about/members.html"
+  },
+  {
+    "title": "コンテンツ案内",
+    "file": "./upload/about/contents.html"
+  },
+  {
+    "title": "注意事項",
+    "file": "./upload/about/notice.html"
+  },
+  {
+    "title": "活動方針",
+    "file": "./upload/about/policy.html"
+  }
+]
