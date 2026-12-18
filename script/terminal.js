@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             usage: 'help',
             description: 'コマンド一覧を表示',
             run(term) {
-                print(term, 'AKAGI STUDIO VIRTUAL TERMINAL');
+                print(term, 'AKAGI WORKS VIRTUAL TERMINAL');
                 print(term, '----------------------------------------');
                 for (const [name, command] of Object.entries(commands)) {
                     print(term, `${name.padEnd(10)} ${command.usage.padEnd(24)} ${command.description}`);
