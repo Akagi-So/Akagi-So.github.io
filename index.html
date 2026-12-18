@@ -17,6 +17,7 @@
         <link rel="stylesheet" href="./css/layout.css" />
         <link rel="stylesheet" href="./css/index-style.css" />
         <link rel="stylesheet" href="./css/nav.css" />
+        <link rel="stylesheet" href="./css/mobile.css" />
 
         <!-- jQuery Terminal 2.48.2 -->
         <link
@@ -29,7 +30,26 @@
     <body>
         <header>
             <h1>赤城制作所</h1>
+            <button
+                type="button"
+                id="mobile-menu-button"
+                aria-label="メニューを開く"
+                aria-controls="navi-area"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </header>
+
+        <button
+            type="button"
+            id="mobile-menu-overlay"
+            aria-label="メニューを閉じる"
+            tabindex="-1"
+            hidden
+        ></button>
 
         <main>
             <section class="contents" id="navi-area" aria-label="サイトメニュー">
@@ -93,6 +113,7 @@
         <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.48.2/js/jquery.terminal.min.js"></script>
         <script src="./script/site-data.js"></script>
         <script src="./script/nav.js"></script>
+        <script src="./script/mobile-nav.js"></script>
         <script src="./script/terminal.js"></script>
         <script src="./script/animation.js"></script>
     </body>
