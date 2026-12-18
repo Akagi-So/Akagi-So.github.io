@@ -1,0 +1,27 @@
+{
+  "/": [
+    {
+      "name": "upload",
+      "type": "directory"
+    }
+  ],
+  "/upload": [
+    {
+      "name": "home.html",
+      "type": "file",
+      "file": "./upload/home.html"
+    },
+    {
+      "name": "about",
+      "type": "directory"
+    },
+    {
+      "name": "note",
+      "type": "directory"
+    },
+    {
+      "name": "projects",
+      "type": "directory"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&display=swap");
+
+:root {
+    --color-void: #000;
+    --color-bg: #0a0000;
+    --color-title: #ff2a2a;
+    --color-important: #ffd0d0;
+    --color-text: #ff8a8a;
+    --color-dim: #e04a4a;
+    --color-grid: #ff2a2a;
+    --glow: 0 0 10px rgba(255, 42, 42, 0.45);
+    --font-pixel:
+        "DotGothic16", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+        Meiryo, monospace;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-pixel);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-title);
+    font-family: var(--font-pixel);
+    text-shadow: 0 0 8px rgba(255, 42, 42, 0.6);
+    margin-left: 8px;
+}
+
+p {
+    margin-left: 12px;
+}
+
+a {
+    color: var(--color-text);
+}
+
+a:hover {
+    color: #000;
+    background-color: var(--color-title);
+}

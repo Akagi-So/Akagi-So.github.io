@@ -1,0 +1,147 @@
+@import url(./define.css);
+
+body {
+    background-color: var(--color-void);
+}
+
+/* ヘッダー・フッター */
+header {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    border-bottom: 2px solid var(--color-grid);
+    box-shadow: var(--glow);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-top: 2px solid var(--color-grid);
+    box-shadow: var(--glow);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--color-dim);
+}
+
+/* パネル共通(枠+発光+枠線上のラベル)
+   ※ラベルが枠の外にはみ出すので、パネル自体に overflow:hidden は付けない */
+.contents {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-grid);
+    box-shadow: var(--glow);
+}
+
+.contents::before {
+    position: absolute;
+    top: -11px;
+    left: 14px;
+    z-index: 1;
+    padding: 0 8px;
+    line-height: 20px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--color-title);
+    background-color: var(--color-void);
+}
+#article-area::before {
+    content: "DISPLAY";
+}
+#animation-area::before {
+    content: "ANIM";
+}
+#terminal-area::before {
+    content: "TERMINAL";
+}
+#navi-area::before {
+    content: "MENU";
+}
+
+#article-iframe {
+    display: block;
+    background-color: var(--color-bg);
+}
+
+/* hidden属性を確実に効かせる(resetのimg{display:block}に負けないため) */
+[hidden] {
+    display: none !important;
+}
+
+/* アニメーション(WebP)エリア
+   ./img/animation.webp を置くだけで表示される。
+   画像が無いあいだは <p> の案内文を表示し、読み込めたら自動で隠れる。 */
+#animation-area {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+}
+#animation-area > * {
+    grid-area: 1 / 1; /* imgと案内文を同じマスに重ねる */
+}
+#animation-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 縦横比を保って枠に収める */
+    /* ドット絵をくっきり拡大したい場合は、次の1行を有効にする */
+     image-rendering: pixelated;
+}
+#animation-area p {
+    margin: 0;
+    padding: 0 16px;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+    color: var(--color-dim);
+}
+
+/* ターミナルエリア */
+#terminal-area {
+    padding: 26px 18px 14px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+#terminal-area p {
+    margin: 0;
+}
+.t-prompt {
+    color: var(--color-important);
+}
+.t-dim {
+    color: var(--color-dim);
+}
+.t-cursor::after {
+    content: "█";
+    color: var(--color-important);
+    animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* 走査線(クリックは通す) */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.35) 0,
+        rgba(0, 0, 0, 0.35) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}

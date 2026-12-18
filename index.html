@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>赤城制作所 - AKAGI STUDIO</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="./css/reset.css" />
+        <link rel="stylesheet" href="./css/define.css" />
+        <link rel="stylesheet" href="./css/layout.css" />
+        <link rel="stylesheet" href="./css/index-style.css" />
+        <link rel="stylesheet" href="./css/nav.css" />
+
+        <!-- jQuery Terminal 2.48.2 -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.48.2/css/jquery.terminal.min.css"
+        />
+        <link rel="stylesheet" href="./css/terminal.css" />
+    </head>
+
+    <body>
+        <header>
+            <h1>赤城制作所 - AKAGI STUDIO</h1>
+        </header>
+
+        <main>
+            <section class="contents" id="navi-area" aria-label="サイトメニュー">
+                <nav>
+                    <div class="submenu" id="home_button">
+                        <h3>
+                            <a href="./upload/home.html"
+                               target="article-frame"
+                               data-home-link>HOME</a>
+                        </h3>
+                    </div>
+
+                    <div class="submenu" data-category="projects">
+                        <h3>PROJECTS</h3>
+                        <ul class="hidden" id="projects_list"></ul>
+                    </div>
+
+                    <div class="submenu" data-category="note">
+                        <h3>NOTE</h3>
+                        <ul class="hidden" id="note_list"></ul>
+                    </div>
+
+                    <div class="submenu" data-category="about">
+                        <h3>ABOUT</h3>
+                        <ul class="hidden" id="about_list"></ul>
+                    </div>
+                </nav>
+            </section>
+
+            <section class="contents" id="article-area" aria-label="記事表示">
+                <iframe
+                    name="article-frame"
+                    id="article-iframe"
+                    src="./upload/home.html"
+                    title="記事表示エリア"
+                    sandbox="allow-same-origin"
+                ></iframe>
+            </section>
+
+            <section class="contents" id="animation-area" aria-label="アニメーション">
+                <img
+                    src="./img/animation.webp"
+                    alt="赤城制作所のアニメーション"
+                    id="studio-animation"
+                />
+                <p id="animation-fallback">This is "animation area".</p>
+            </section>
+
+            <section class="contents" id="terminal-area" aria-label="ターミナル">
+                <div id="terminal"></div>
+            </section>
+        </main>
+
+        <footer>
+            <span id="footer-left-text">ACCESS LEVEL: PUBLIC</span>
+            <span id="footer-right-text">SYSTEM ONLINE</span>
+        </footer>
+
+        <!-- 読み込み順を変更しないこと -->
+        <script src="./script/jquery-4.1.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.48.2/js/jquery.terminal.min.js"></script>
+        <script src="./script/site-data.js"></script>
+        <script src="./script/nav.js"></script>
+        <script src="./script/terminal.js"></script>
+        <script src="./script/animation.js"></script>
+    </body>
+</html>

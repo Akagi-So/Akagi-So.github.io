@@ -1,0 +1,78 @@
+nav {
+    height: 100%;
+    overflow-y: auto;
+    padding-top: 6px;
+}
+
+.submenu h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 14px 20px;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    border-top: 1px solid rgba(255, 42, 42, 0.4);
+}
+
+.submenu:first-child h3 {
+    border-top: 0;
+}
+
+.submenu h3:hover {
+    background-color: rgba(255, 42, 42, 0.15);
+}
+
+.submenu h3 a {
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 開閉マーク(HOME以外) */
+.submenu:not(#home_button) h3::after {
+    content: "+";
+    color: var(--color-dim);
+}
+.submenu:not(#home_button) h3:has(+ ul:not(.hidden))::after {
+    content: "−";
+}
+
+/* HOME = 選択中表示(反転)。HTMLのstyle属性のcolorより優先させるため!important */
+#home_button h3 {
+    background-color: var(--color-title);
+    color: #000;
+    text-shadow: none;
+}
+#home_button h3 a {
+    color: #000 !important;
+}
+
+.submenu ul {
+    list-style-type: none;
+    margin: 0 0 6px 0;
+    padding: 0;
+}
+
+.submenu li a {
+    display: block;
+    padding: 7px 20px 7px 38px;
+    font-size: 14px;
+    text-decoration: none;
+}
+.submenu li a::before {
+    content: "▸ ";
+    color: var(--color-dim);
+}
+.submenu li a:hover {
+    color: #000;
+    background-color: var(--color-title);
+}
+.submenu li a:hover::before {
+    color: #000;
+}
+
+.hidden {
+    display: none;
+}
